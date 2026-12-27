@@ -1,0 +1,6 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="contrast-toggle">
+<path id="Vector" d="M10 19.1C15.0258 19.1 19.1 15.0258 19.1 10C19.1 4.97421 15.0258 0.9 10 0.9C4.97421 0.9 0.9 4.97421 0.9 10C0.9 15.0258 4.97421 19.1 10 19.1Z" fill="white" stroke-width="1.8" stroke="black"/>
+<path id="Vector_2" d="M10 0.9C7.58653 0.9 5.27191 1.85875 3.56533 3.56533C1.85875 5.27191 0.9 7.58653 0.9 10C0.9 12.4135 1.85875 14.7281 3.56533 16.4347C5.27191 18.1413 7.58653 19.1 10 19.1V0.9Z" fill="black"/>
+</g>
+</svg>

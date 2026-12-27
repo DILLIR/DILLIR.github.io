@@ -1,0 +1,41 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="165" height="140.8" viewBox="0 0 165 140.8" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Quantum circuit">
+<path id="Vector" d="M3.3 26.95H161.7V30.25H3.3V26.95Z" fill="#111111"/>
+<path id="Vector_2" d="M3.3 68.75H161.7V72.05H3.3V68.75Z" fill="#111111"/>
+<path id="Vector_3" d="M3.3 110.55H161.7V113.85H3.3V110.55Z" fill="#111111"/>
+<path id="Vector_4" d="M15.4 13.2H46.2V44H15.4V13.2Z" fill="#111111"/>
+<path id="Vector_5" d="M18.15 15.95H43.45V41.25H18.15V15.95Z" fill="white"/>
+<path id="Vector_6" d="M22 19.8H25.3V23.1H22V19.8Z" fill="#111111"/>
+<path id="Vector_7" d="M35.2 19.8H38.5V23.1H35.2V19.8Z" fill="#111111"/>
+<path id="Vector_8" d="M22 23.1H25.3V26.4H22V23.1Z" fill="#111111"/>
+<path id="Vector_9" d="M35.2 23.1H38.5V26.4H35.2V23.1Z" fill="#111111"/>
+<path id="Vector_10" d="M22 26.4H25.3V29.7H22V26.4Z" fill="#111111"/>
+<path id="Vector_11" d="M25.3 26.4H28.6V29.7H25.3V26.4Z" fill="#111111"/>
+<path id="Vector_12" d="M28.6 26.4H31.9V29.7H28.6V26.4Z" fill="#111111"/>
+<path id="Vector_13" d="M31.9 26.4H35.2V29.7H31.9V26.4Z" fill="#111111"/>
+<path id="Vector_14" d="M35.2 26.4H38.5V29.7H35.2V26.4Z" fill="#111111"/>
+<path id="Vector_15" d="M22 29.7H25.3V33H22V29.7Z" fill="#111111"/>
+<path id="Vector_16" d="M35.2 29.7H38.5V33H35.2V29.7Z" fill="#111111"/>
+<path id="Vector_17" d="M22 33H25.3V36.3H22V33Z" fill="#111111"/>
+<path id="Vector_18" d="M35.2 33H38.5V36.3H35.2V33Z" fill="#111111"/>
+<path id="Vector_19" d="M67.1 28.6H70.4V70.4H67.1V28.6Z" fill="#111111"/>
+<path id="Vector_20" d="M99 70.4H102.3V112.2H99V70.4Z" fill="#111111"/>
+<path id="Vector_21" d="M62.7 23.1H74.8V35.2H62.7V23.1Z" fill="#111111"/>
+<path id="Vector_22" d="M94.6 64.9H106.7V77H94.6V64.9Z" fill="#111111"/>
+<path id="Vector_23" d="M68.2 82.5C74.8826 82.5 80.3 77.0826 80.3 70.4C80.3 63.7174 74.8826 58.3 68.2 58.3C61.5174 58.3 56.1 63.7174 56.1 70.4C56.1 77.0826 61.5174 82.5 68.2 82.5Z" fill="white" stroke-width="3.025" stroke="#111111"/>
+<path id="Vector_24" d="M57.2 68.75H79.2V72.05H57.2V68.75Z" fill="#111111"/>
+<path id="Vector_25" d="M66.55 59.4H69.85V81.4H66.55V59.4Z" fill="#111111"/>
+<path id="Vector_26" d="M100.1 124.3C106.783 124.3 112.2 118.883 112.2 112.2C112.2 105.517 106.783 100.1 100.1 100.1C93.4174 100.1 88 105.517 88 112.2C88 118.883 93.4174 124.3 100.1 124.3Z" fill="white" stroke-width="3.025" stroke="#111111"/>
+<path id="Vector_27" d="M89.1 110.55H111.1V113.85H89.1V110.55Z" fill="#111111"/>
+<path id="Vector_28" d="M98.45 101.2H101.75V123.2H98.45V101.2Z" fill="#111111"/>
+<path id="Vector_29" d="M123.2 13.2H154V44H123.2V13.2Z" fill="#111111"/>
+<path id="Vector_30" d="M125.95 15.95H151.25V41.25H125.95V15.95Z" fill="white"/>
+<path id="Vector_31" d="M127.6 34.1C134.933 22.3667 142.267 22.3667 149.6 34.1M138.6 35.2L145.2 20.9" stroke-width="2.75" stroke="#111111"/>
+<path id="Vector_32" d="M123.2 55H154V85.8H123.2V55Z" fill="#111111"/>
+<path id="Vector_33" d="M125.95 57.75H151.25V83.05H125.95V57.75Z" fill="white"/>
+<path id="Vector_34" d="M127.6 75.9C134.933 64.1667 142.267 64.1667 149.6 75.9M138.6 77L145.2 62.7" stroke-width="2.75" stroke="#111111"/>
+<path id="Vector_35" d="M123.2 96.8H154V127.6H123.2V96.8Z" fill="#111111"/>
+<path id="Vector_36" d="M125.95 99.55H151.25V124.85H125.95V99.55Z" fill="white"/>
+<path id="Vector_37" d="M127.6 117.7C134.933 105.967 142.267 105.967 149.6 117.7M138.6 118.8L145.2 104.5" stroke-width="2.75" stroke="#111111"/>
+</g>
+</svg>

@@ -60,11 +60,10 @@ export default function Navigation({ page, theme, onTheme }: Props) {
         <p>{location}</p>
       </motion.div>}
     </AnimatePresence>
-    <div className="desktop-navigation bottom-navigation">
-      <p className="footer-location">{location}</p>
+    <header className="desktop-navigation">
       <nav aria-label="Main navigation">{links}</nav>
       <ThemeButton theme={theme} onTheme={onTheme} />
-    </div>
+    </header>
   </>;
 }
 

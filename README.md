@@ -19,11 +19,11 @@ Open http://localhost:5173.
 - `/experience` — Experience and education
 - `/contacts` — Email, GitHub, and LinkedIn
 
-Old variant URLs and `/contact` redirect to the corresponding current pages. Light and dark appearance remains available and persists across visits.
+Old variant URLs and `/contact` redirect to the corresponding current pages. The theme follows the system preference by default, including changes while the page is open. A manual light/dark choice is saved in local storage and takes priority on future visits. The YS favicon and browser theme color update with the active theme.
 
 ## Design
 
-The site uses locally hosted Onest, Pixelify Sans, and IBM Plex Mono fonts and original Figma illustrations. The home page adapts its spacing to fit typical desktop and laptop screens. Mobile layouts keep readable text and natural scrolling, with a burger menu for navigation. The terminal typing loop, floating letter, page fades, and reduced-motion support are preserved.
+The site uses locally hosted Onest, Pixelify Sans, and IBM Plex Mono fonts and original Figma illustrations. Navigation and the theme switcher sit at the top. Only the location appears in the footer. The home page uses compact top spacing and fits typical desktop and laptop screens. Mobile layouts keep readable text and natural scrolling, with a burger menu for navigation. The terminal typing loop, floating letter, page fades, and reduced-motion support are preserved.
 
 ## Build and deployment
 

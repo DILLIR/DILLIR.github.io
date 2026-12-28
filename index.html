@@ -16,9 +16,16 @@
       gtag('config', 'G-D0E04N0RTB');
     </script>
     <script>
-      try {
-        document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
-      } catch {}
+      (() => {
+        let saved;
+        try { saved = localStorage.getItem('portfolio-theme'); } catch {}
+        const theme = saved === 'light' || saved === 'dark'
+          ? saved
+          : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#000000' : '#ffffff';
+        document.querySelector('link[rel="icon"]').href = theme === 'dark' ? '/favicon-dark.svg' : '/favicon.svg';
+      })();
     </script>
   </head>
   <body>

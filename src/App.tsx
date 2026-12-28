@@ -3,7 +3,7 @@ import { Link, Navigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Navigation from './components/Navigation';
 import { useTheme } from './hooks/useTheme';
-import { topics } from './data/portfolio';
+import { topics, location } from './data/portfolio';
 import About from './pages/About';
 import Work from './pages/Work';
 import Experience from './pages/Experience';
@@ -43,5 +43,6 @@ export default function App() {
         </motion.div>
       </AnimatePresence>
     </main>
+    <footer className="site-footer"><p className="footer-location">{location}</p></footer>
   </div>;
 }

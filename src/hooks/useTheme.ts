@@ -1,18 +1,55 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { MouseEvent } from 'react';
 
 type ViewTransition = { ready: Promise<void>; finished: Promise<void>; skipTransition: () => void };
 type TransitionDocument = Document & { startViewTransition?: (update: () => void) => ViewTransition };
 
+type Theme = 'light' | 'dark';
+
+function savedTheme(): Theme | null {
+  try {
+    const saved = localStorage.getItem('portfolio-theme');
+    return saved === 'light' || saved === 'dark' ? saved : null;
+  } catch { return null; }
+}
+
+function applyTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff');
+  document.querySelector('link[rel="icon"]')?.setAttribute('href', theme === 'dark' ? '/favicon-dark.svg' : '/favicon.svg');
+}
+
 export function useTheme() {
   const [theme, setTheme] = useState(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+  const preference = useRef(savedTheme());
+
+  useEffect(() => {
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    const sync = () => {
+      const next = preference.current ?? (system.matches ? 'dark' : 'light');
+      applyTheme(next);
+      setTheme(next);
+    };
+    const syncStorage = (event: StorageEvent) => {
+      if (event.key !== 'portfolio-theme' && event.key !== null) return;
+      preference.current = savedTheme();
+      sync();
+    };
+    sync();
+    system.addEventListener('change', sync);
+    window.addEventListener('storage', syncStorage);
+    return () => {
+      system.removeEventListener('change', sync);
+      window.removeEventListener('storage', syncStorage);
+    };
+  }, []);
 
   async function toggleTheme(event: MouseEvent<HTMLButtonElement>) {
     const next = theme === 'light' ? 'dark' : 'light';
     const update = () => {
-      document.documentElement.dataset.theme = next;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#000000' : '#ffffff');
+      preference.current = next;
+      applyTheme(next);
       try { localStorage.setItem('portfolio-theme', next); } catch { /* Storage can be disabled. */ }
       flushSync(() => setTheme(next));
     };

@@ -3,7 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Yurii Soma — software engineer at ESET. Building secure software, AI agents, and web applications. Based in Bratislava, Slovakia." />
+    <meta
+      name="description"
+      content="Yurii Soma — software engineer at ESET. Building secure software, AI agents, and web applications. Based in Bratislava, Slovakia."
+    />
     <meta name="theme-color" content="#ffffff" />
     <meta name="google-site-verification" content="GQk3TZ86pdLRcLrSk9xb2v3uHb0yvizPsiIYQdBUe2w" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -11,20 +14,29 @@
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-D0E04N0RTB"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
+      function gtag() {
+        dataLayer.push(arguments);
+      }
       gtag('js', new Date());
       gtag('config', 'G-D0E04N0RTB');
     </script>
     <script>
       (() => {
         let saved;
-        try { saved = localStorage.getItem('portfolio-theme'); } catch {}
-        const theme = saved === 'light' || saved === 'dark'
-          ? saved
-          : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        try {
+          saved = localStorage.getItem('portfolio-theme');
+        } catch {}
+        const theme =
+          saved === 'light' || saved === 'dark'
+            ? saved
+            : matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
         document.documentElement.dataset.theme = theme;
-        document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#000000' : '#ffffff';
-        document.querySelector('link[rel="icon"]').href = theme === 'dark' ? '/favicon-dark.svg' : '/favicon.svg';
+        document.querySelector('meta[name="theme-color"]').content =
+          theme === 'dark' ? '#000000' : '#ffffff';
+        document.querySelector('link[rel="icon"]').href =
+          theme === 'dark' ? '/favicon-dark.svg' : '/favicon.svg';
       })();
     </script>
   </head>

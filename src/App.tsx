@@ -1,48 +1,75 @@
 import { useLayoutEffect } from 'react';
-import { Link, Navigate, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import Navigation from './components/Navigation';
+import { topics } from './data/portfolio';
 import { useTheme } from './hooks/useTheme';
-import { topics, location } from './data/portfolio';
 import About from './pages/About';
-import Work from './pages/Work';
-import Experience from './pages/Experience';
 import Contacts from './pages/Contacts';
+import Experience from './pages/Experience';
+import NotFound from './pages/NotFound';
 import Project from './pages/Project';
+import Work from './pages/Work';
+import type { Topic } from './data/portfolio';
+
+const PAGE_TITLES: Record<string, string> = {
+  '': 'About',
+  '/work': 'Work',
+  '/experience': 'Experience',
+  '/contacts': 'Contacts',
+};
+
+function renderPage(path: string, topic: Topic | undefined) {
+  if (topic) return <Project topic={topic} />;
+
+  switch (path) {
+    case '':
+      return <About />;
+    case '/work':
+      return <Work />;
+    case '/experience':
+      return <Experience />;
+    case '/contacts':
+      return <Contacts />;
+    default:
+      return <NotFound />;
+  }
+}
 
 export default function App() {
   const { pathname } = useLocation();
-  const legacyPage = pathname.replace(/^\/variant-[ab](?=\/|$)/, '');
-  const normalizedPage = legacyPage.replace(/\/$/, '');
-  const page = normalizedPage === '/contact' ? '/contacts' : normalizedPage === '/about' ? '' : normalizedPage;
+  const path = pathname.replace(/\/$/, '');
+  const projectSlug = /^\/work\/([^/]+)$/.exec(path)?.[1];
+  const topic = topics.find((item) => item.slug === projectSlug);
+  const title = topic?.title ?? PAGE_TITLES[path] ?? 'Page not found';
   const { theme, toggleTheme } = useTheme();
   const reducedMotion = useReducedMotion();
-  const topic = page.startsWith('/work/') ? topics.find(topic => topic.slug === page.split('/')[2]) : undefined;
-  const knownPage = ['', '/about', '/work', '/experience', '/contacts'].includes(page) || !!topic;
-  const pageName = topic?.title ?? ({ '': 'About', '/about': 'About', '/work': 'Work', '/experience': 'Experience', '/contacts': 'Contacts' }[page] ?? 'Page not found');
 
   useLayoutEffect(() => {
-    document.title = `${pageName} — Yurii Soma`;
+    document.title = `${title} — Yurii Soma`;
     window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [page, pageName]);
+  }, [path, title]);
 
-  if (legacyPage !== pathname || normalizedPage !== page) return <Navigate to={page || '/'} replace />;
-
-  return <div className={`app portfolio${page === '' ? ' is-home' : ''}`}>
-    <a className="skip-link" href="#main">Skip to content</a>
-    <Navigation page={page} theme={theme} onTheme={toggleTheme} />
-    <main id="main" tabIndex={-1} className={`main-content ${topic ? 'is-project' : ''}`}>
-      <AnimatePresence mode="sync" initial={false}>
-        <motion.div className="page-content" key={page} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: reducedMotion ? 0 : .16, ease: 'easeOut' }}>
-          {topic ? <Project topic={topic} /> :
-            page === '/work' ? <Work /> :
-            page === '/experience' ? <Experience /> :
-            page === '/contacts' ? <Contacts /> :
-            knownPage ? <About /> :
-            <section className="not-found"><h1>Page not found</h1><Link className="text-link" to="/">Back to About</Link></section>}
-        </motion.div>
-      </AnimatePresence>
-    </main>
-    <footer className="site-footer"><p className="footer-location">{location}</p></footer>
-  </div>;
+  return (
+    <div className={`app portfolio${path === '' ? ' is-home' : ''}`}>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <Navigation page={path} theme={theme} onTheme={toggleTheme} />
+      <main id="main" tabIndex={-1} className={`main-content${topic ? ' is-project' : ''}`}>
+        <AnimatePresence mode="sync" initial={false}>
+          <motion.div
+            className="page-content"
+            key={path}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.16, ease: 'easeOut' }}
+          >
+            {renderPage(path, topic)}
+          </motion.div>
+        </AnimatePresence>
+      </main>
+    </div>
+  );
 }

@@ -1453,7 +1453,7 @@ main:focus {
   }
 }
 
-/* Keep the introduction and footer together on typical laptop displays. */
+/* Keep the introduction compact on typical laptop displays. */
 @media (min-width: 761px) {
   .portfolio.is-home .main-content {
     padding-top: clamp(24px, 6svh, 64px);
@@ -1502,7 +1502,7 @@ main:focus {
   }
 }
 
-/* Navigation stays above the content; the footer contains only the location. */
+/* Navigation stays above the content. */
 .desktop-navigation {
   display: flex;
   order: 0;
@@ -1546,7 +1546,7 @@ main:focus {
   padding-bottom: 32px;
 }
 .portfolio.is-home .main-content {
-  padding-top: 32px;
+  padding-top: 48px;
   padding-bottom: 32px;
   align-content: start;
 }
@@ -1569,7 +1569,7 @@ main:focus {
     padding-top: 16px;
   }
   .portfolio.is-home .main-content {
-    padding-top: 24px;
+    padding-top: 40px;
     padding-bottom: 24px;
   }
 }
@@ -1586,7 +1586,7 @@ main:focus {
     padding-bottom: 32px;
   }
   .portfolio.is-home .main-content {
-    padding-top: 24px;
+    padding-top: 32px;
     padding-bottom: 32px;
   }
   .contact-page {

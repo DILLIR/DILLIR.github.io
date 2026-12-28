@@ -4,7 +4,7 @@ export const navigation = [
   { label: 'About', path: '' },
   { label: 'Work', path: '/work' },
   { label: 'Experience', path: '/experience' },
-  { label: 'Contact', path: '/contact' },
+  { label: 'Contacts', path: '/contacts' },
 ];
 
 export const experience = [
@@ -34,7 +34,7 @@ export type Topic = {
   summary: [string, string];
   intro?: string;
   bullets?: string[];
-  image?: { a: string; b: string; alt: string };
+  image?: { file: string; alt: string };
   sections: ProjectSection[];
 };
 
@@ -54,9 +54,9 @@ export const topics: Topic[] = [
   },
   {
     slug: 'aws-deployment', title: 'AWS deployment',
-    summary: ['I deploy and monitor applications on AWS. I’m preparing for', 'the AWS Certified Developer – Associate exam.'],
+    summary: ['I deploy and monitor applications on AWS. Currently, I’m preparing for', 'the AWS Certified Developer – Associate exam.'],
     bullets: [
-      'I’m preparing for the AWS Certified Developer – Associate exam by deploying, monitoring and tracing my own applications on AWS.',
+      'Currently, I’m preparing for the AWS Certified Developer – Associate exam by deploying, monitoring and tracing my own applications on AWS.',
       'I package services with Docker, deploy them to AWS and manage them with Kubernetes.',
     ],
     sections: [
@@ -66,7 +66,7 @@ export const topics: Topic[] = [
   },
   {
     slug: 'cybersecurity', title: 'Cybersecurity',
-    summary: ['As AI agents take on more work, security matters even more.', 'I focus on what each agent can access and do.'],
+    summary: ['Security knowledge helps me protect myself and build', 'secure software and AI agents from the start.'],
     sections: [
       { title: 'Cybersecurity course', technologies: 'Threat analysis  ·  Penetration testing  ·  Security governance', paragraphs: ['I took a university course with Milan Pikula, director of SK-CERT. We covered security threats, penetration testing, exploits and security governance.'] },
       { title: 'CyberGame Slovakia', technologies: 'Capture the flag  ·  Cybersecurity challenges', paragraphs: ['I finished 23rd, placing in Slovakia’s top 3%. Each spring, CyberGame brings players together to solve cybersecurity challenges and capture flags.'], resource: { label: 'Visit CyberGame', href: 'https://www.cybergame.sk/' } },
@@ -76,7 +76,7 @@ export const topics: Topic[] = [
     slug: 'web-applications', title: 'Web applications',
     summary: ['I build modern web applications mainly in TypeScript.', 'I choose the backend language to suit each project.'],
     intro: 'I use React and TypeScript for the frontend. On the backend, I build APIs with Python or Node.js and work with GraphQL.',
-    image: { a: 'ae7b689cb9b57ff9.svg', b: 'bc651d91cf6981d5.svg', alt: 'Pixel illustration of a contactless ISIC card reader' },
+    image: { file: 'bc651d91cf6981d5.svg', alt: 'Pixel illustration of a contactless ISIC card reader' },
     sections: [
       { title: 'ISIC Attendance', technologies: 'ISIC card reader  ·  MQTT  ·  HTTP  ·  Web dashboard', paragraphs: ['My team built a class attendance system around a physical ISIC card reader. I was responsible for both the frontend and the backend.', 'The reader sends scans over MQTT to a server, which passes them to the backend over HTTP. I built the dashboard and student import tools.'] },
     ],
@@ -84,7 +84,7 @@ export const topics: Topic[] = [
   {
     slug: 'personal-server', title: 'Personal server',
     summary: ['I enjoy setting up and running my own server.', 'It’s where I host my projects and try out new applications.'],
-    image: { a: '47ada7c62263f3f6.svg', b: 'f3e8ac93e630020d.svg', alt: 'Pixel illustration of a Raspberry Pi single-board computer' },
+    image: { file: 'f3e8ac93e630020d.svg', alt: 'Pixel illustration of a Raspberry Pi single-board computer' },
     sections: [
       { title: 'Raspberry Pi 5 home server', technologies: 'Raspberry Pi 5  ·  Coolify  ·  Docker  ·  Cloudflare  ·  Tailscale', paragraphs: ['I host my projects and AI agents on a Raspberry Pi 5 at home. Coolify manages my Docker deployments, keeping the setup simple.', 'I use Cloudflare to protect public services and Tailscale to reach private ones. Running the server gives me hands-on practice with deployments and administration.'] },
     ],
@@ -100,7 +100,7 @@ export const topics: Topic[] = [
   {
     slug: 'android', title: 'Android',
     summary: ['I build native Android apps with modern tools.', 'I work on both the interface and the logic behind it.'],
-    image: { a: 'c27f5988928fd687.svg', b: 'c3e3391d948d4dc5.svg', alt: 'Pixel illustration of a trivia game console' },
+    image: { file: 'c3e3391d948d4dc5.svg', alt: 'Pixel illustration of a trivia game console' },
     sections: [
       { title: 'Quiz Odyssey', technologies: 'Kotlin  ·  Jetpack Compose  ·  Android  ·  Trivia API', paragraphs: ['I built a native Android trivia app with ten-question rounds and an endless mode. It loads questions from an API and supports push notifications.', 'I designed Quiz Odyssey for privacy. Progress and streaks are stored only on the player’s device. I don’t collect player data.'] },
     ],
@@ -108,7 +108,7 @@ export const topics: Topic[] = [
   {
     slug: 'quantum-computing', title: 'Quantum computing',
     summary: ['I’m excited about the future of quantum computing.', 'I’m especially interested in what it means for cybersecurity.'],
-    image: { a: '69f975c6c72e0cf6.svg', b: '20790a25fe4a35fa.svg', alt: 'Pixel illustration of a quantum circuit' },
+    image: { file: '20790a25fe4a35fa.svg', alt: 'Pixel illustration of a quantum circuit' },
     sections: [
       { title: 'Quantum hardware experiments', technologies: 'Quantum algorithms  ·  Quantum hardware  ·  Measurement', paragraphs: ['In a university course, I ran quantum algorithms on real quantum computers and compared the results with my predictions.', 'I’m excited to see which problems we’ll be able to tackle as quantum processors become more capable and reliable.'] },
     ],

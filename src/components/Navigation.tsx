@@ -5,14 +5,12 @@ import type { MouseEvent } from 'react';
 import { location, navigation } from '../data/portfolio';
 
 type Props = {
-  variant: 'a' | 'b';
-  base: string;
   page: string;
   theme: string;
   onTheme: (event: MouseEvent<HTMLButtonElement>) => void;
 };
 
-export default function Navigation({ variant, base, page, theme, onTheme }: Props) {
+export default function Navigation({ page, theme, onTheme }: Props) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -36,19 +34,19 @@ export default function Navigation({ variant, base, page, theme, onTheme }: Prop
     return () => { document.body.style.overflow = previousOverflow; document.removeEventListener('keydown', onKey); };
   }, [open]);
 
-  useEffect(() => setOpen(false), [page, base]);
+  useEffect(() => setOpen(false), [page]);
 
   const links = navigation.map(item => {
     const active = item.path === '' ? page === '' || page === '/about' : page.startsWith(item.path);
-    return <Link key={item.label} to={`${base}${item.path}` || '/'} className={`nav-link${active ? ' active' : ''}`} aria-current={active ? 'page' : undefined}>
+    return <Link key={item.label} to={item.path || '/'} className={`nav-link${active ? ' active' : ''}`} aria-current={active ? 'page' : undefined}>
       {item.label}
-      {active && <motion.span className="nav-underline" layoutId={`active-${variant}`} transition={{ duration: .18, ease: 'easeOut' }} />}
+      {active && <motion.span className="nav-underline" layoutId="active-page" transition={{ duration: .18, ease: 'easeOut' }} />}
     </Link>;
   });
 
   return <>
     <header className="mobile-header">
-      <Link to={base || '/'} className="mobile-name" aria-label="Yurii Soma, home">Yurii Soma</Link>
+      <Link to="/" className="mobile-name" aria-label="Yurii Soma, home">Yurii Soma</Link>
       <div className="mobile-controls">
         <ThemeButton theme={theme} onTheme={onTheme} />
         <button ref={menuButton} className={`menu-toggle${open ? ' is-open' : ''}`} aria-label={open ? 'Close menu' : 'Open menu'} aria-expanded={open} aria-controls="mobile-menu" onClick={() => setOpen(!open)}>
@@ -62,8 +60,8 @@ export default function Navigation({ variant, base, page, theme, onTheme }: Prop
         <p>{location}</p>
       </motion.div>}
     </AnimatePresence>
-    <div className={`desktop-navigation ${variant === 'b' ? 'bottom-navigation' : 'top-navigation'}`}>
-      {variant === 'b' && <p className="footer-location">{page !== '/experience' && location}</p>}
+    <div className="desktop-navigation bottom-navigation">
+      <p className="footer-location">{location}</p>
       <nav aria-label="Main navigation">{links}</nav>
       <ThemeButton theme={theme} onTheme={onTheme} />
     </div>

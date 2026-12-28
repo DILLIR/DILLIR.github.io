@@ -1,7 +1,6 @@
-import Skyline from '../components/Skyline';
 import Terminal from '../components/Terminal';
 
-export default function About({ variant }: { variant: 'a' | 'b' }) {
+export default function About() {
   return <section className="about-page" aria-labelledby="about-title">
     <div className="about-copy">
       <div className="about-intro">
@@ -9,13 +8,13 @@ export default function About({ variant }: { variant: 'a' | 'b' }) {
         <h1 id="about-title">Yurii Soma</h1>
         <p className="occupation">I’m a software engineer.</p>
       </div>
-      {variant === 'b' && <div className="intro-rule" />}
+      <div className="intro-rule" />
       <div className="biography">
-        <p>I currently work at <a className="text-link" href="https://www.eset.com/int/" target="_blank" rel="noreferrer">ESET</a>, where I help protect over a billion<br className="desktop-break" /> users from cyber threats.</p>
-        <p>I design for security from the start. I use AI agents to automate<br className="desktop-break" /> routine tasks and test changes as I develop software.</p>
-        <p>Previously at Everlution Software, I helped UK clients build digital<br className="desktop-break" /> platforms and use machine learning to forecast neighborhood trends.</p>
+        <p>I currently work at <a className="text-link" href="https://www.eset.com/int/" target="_blank" rel="noreferrer"><strong>ESET</strong></a>, where I build software that helps protect over a billion users from cyber threats.</p>
+        <p>I design secure, practical software that solves real problems, using modern AI approaches and technologies suited to the task.</p>
+        <p>Previously at Everlution Software, I helped UK clients build digital insurance platforms and present machine learning predictions to forecast neighborhood trends.</p>
       </div>
     </div>
-    {variant === 'a' ? <Skyline /> : <div className="about-terminal"><Terminal /></div>}
+    <div className="about-terminal"><Terminal /></div>
   </section>;
 }

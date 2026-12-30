@@ -44,4 +44,8 @@ The build generates directory entry points and a `404.html` fallback so direct l
 
 TypeScript checks types, ESLint checks code and React hooks, and Prettier handles consistent formatting. `npm run check` runs all three checks; deployment must pass them before publishing.
 
-Page content lives in `src/data/portfolio.ts`, page components in `src/pages`, and shared interface components in `src/components`. Theme persistence and browser integration live in `src/lib/theme.ts`; the circular animation is isolated in `src/lib/themeTransition.ts`. The favicon uses black letters on white in light mode and white letters on black in dark mode.
+Page content lives in `src/data`, page components in `src/pages`, and shared interface components in `src/components`. Work summaries are separate from project details so the home page does not load every project. Secondary pages load on demand and preload when their links receive hover or keyboard focus. Animation features load separately through Motion’s `LazyMotion`.
+
+React Router’s `Routes` and `Route` define the pages, `useParams` reads project slugs, and `NavLink` supplies active navigation styles and accessibility state. Each page sets its own document title.
+
+Theme state stays within navigation so switching themes does not render page content again. Persistence and browser integration live in `src/lib/theme.ts`; the circular animation is isolated in `src/lib/themeTransition.ts`. The favicon uses black letters on white in light mode and white letters on black in dark mode.

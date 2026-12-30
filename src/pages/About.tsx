@@ -1,6 +1,9 @@
 import Terminal from '../components/Terminal';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function About() {
+  usePageTitle('About');
+
   return (
     <section className="about-page" aria-labelledby="about-title">
       <div className="about-copy">

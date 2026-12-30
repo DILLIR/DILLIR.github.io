@@ -1,57 +1,4 @@
-export const navigation = [
-  { label: 'About', path: '' },
-  { label: 'Work', path: '/work' },
-  { label: 'Experience', path: '/experience' },
-  { label: 'Contacts', path: '/contacts' },
-];
-
-export const experience = [
-  {
-    company: 'ESET',
-    role: 'Software Engineer',
-    date: 'Aug 2025 – present',
-    description: 'I develop in TypeScript, Python and PHP, then deploy with Docker and Kubernetes.',
-    href: 'https://www.eset.com/int/',
-  },
-  {
-    company: 'Everlution Software',
-    role: 'Frontend Developer',
-    date: 'Jul 2023 – Jun 2025',
-    description: 'I led two frontend projects, building and maintaining a shared design system.',
-  },
-  {
-    company: 'BHORC Trading Co.',
-    role: 'Full-stack Developer',
-    date: 'Jan 2023 – Jul 2023',
-    shortDate: 'Jan – Jul 2023',
-    description:
-      'I built a web app, Chrome extension and automation scripts for trading in-game items.',
-  },
-  {
-    company: 'Argon',
-    role: 'Co-founder',
-    date: 'Sep 2022 – Sep 2025',
-    description: 'Our team competed in many hackathons and won several awards.',
-  },
-  {
-    company: 'Freelance',
-    role: 'Full-stack Developer',
-    date: 'Jan 2020 – Jan 2022',
-    description:
-      'I built websites, scripts, extensions and full applications for more than 20 clients.',
-  },
-];
-
-export const contacts = [
-  { label: 'Email', text: 'uyra908@gmail.com', href: 'mailto:uyra908@gmail.com', external: false },
-  {
-    label: 'LinkedIn',
-    text: 'linkedin.com/in/yurii-soma',
-    href: 'https://www.linkedin.com/in/yurii-soma/',
-    external: true,
-  },
-  { label: 'GitHub', text: 'github.com/DILLIR', href: 'https://github.com/DILLIR', external: true },
-];
+import type { WorkSlug } from './work';
 
 export type ProjectSection = {
   title: string;
@@ -60,24 +7,15 @@ export type ProjectSection = {
   resource?: { label: string; href: string };
 };
 
-export type Topic = {
-  slug: string;
-  title: string;
-  summary: [string, string];
+export type ProjectDetails = {
   intro?: string;
   bullets?: string[];
   image?: { file: string; alt: string };
   sections: ProjectSection[];
 };
 
-export const topics: Topic[] = [
-  {
-    slug: 'ai-agents',
-    title: 'AI agents',
-    summary: [
-      'I build AI agents and MCP servers. I use harnesses to help',
-      'agents write and test code more accurately.',
-    ],
+export const projectDetails = {
+  'ai-agents': {
     bullets: [
       'I build MCP servers, context pipelines and autonomous Ralph loops. I compare agent harnesses for speed and accuracy when writing and testing code.',
       'My personal agent runs on a private server with persistent memory and tool integrations.',
@@ -106,13 +44,7 @@ export const topics: Topic[] = [
       },
     ],
   },
-  {
-    slug: 'aws-deployment',
-    title: 'AWS deployment',
-    summary: [
-      'I deploy and monitor applications on AWS. Currently, I’m preparing for',
-      'the AWS Certified Developer – Associate exam.',
-    ],
+  'aws-deployment': {
     bullets: [
       'Currently, I’m preparing for the AWS Certified Developer – Associate exam by deploying, monitoring and tracing my own applications on AWS.',
       'I package services with Docker, deploy them to AWS and manage them with Kubernetes.',
@@ -138,13 +70,7 @@ export const topics: Topic[] = [
       },
     ],
   },
-  {
-    slug: 'cybersecurity',
-    title: 'Cybersecurity',
-    summary: [
-      'Security knowledge helps me protect myself and build',
-      'secure software and AI agents from the start.',
-    ],
+  cybersecurity: {
     sections: [
       {
         title: 'Cybersecurity course',
@@ -159,17 +85,14 @@ export const topics: Topic[] = [
         paragraphs: [
           'I finished 23rd, placing in Slovakia’s top 3%. Each spring, CyberGame brings players together to solve cybersecurity challenges and capture flags.',
         ],
-        resource: { label: 'Visit CyberGame', href: 'https://www.cybergame.sk/' },
+        resource: {
+          label: 'Visit CyberGame',
+          href: 'https://www.cybergame.sk/',
+        },
       },
     ],
   },
-  {
-    slug: 'web-applications',
-    title: 'Web applications',
-    summary: [
-      'I build modern web applications mainly in TypeScript.',
-      'I choose the backend language to suit each project.',
-    ],
+  'web-applications': {
     intro:
       'I use React and TypeScript for the frontend. On the backend, I build APIs with Python or Node.js and work with GraphQL.',
     image: {
@@ -187,13 +110,7 @@ export const topics: Topic[] = [
       },
     ],
   },
-  {
-    slug: 'personal-server',
-    title: 'Personal server',
-    summary: [
-      'I enjoy setting up and running my own server.',
-      'It’s where I host my projects and try out new applications.',
-    ],
+  'personal-server': {
     image: {
       file: 'raspberry-pi.svg',
       alt: 'Pixel illustration of a Raspberry Pi single-board computer',
@@ -209,13 +126,7 @@ export const topics: Topic[] = [
       },
     ],
   },
-  {
-    slug: 'iot-devices',
-    title: 'IoT devices',
-    summary: [
-      'I’ve worked on both IoT architecture and hardware.',
-      'I can design a system and program the devices it runs on.',
-    ],
+  'iot-devices': {
     sections: [
       {
         title: 'Interactive museum game',
@@ -233,14 +144,11 @@ export const topics: Topic[] = [
       },
     ],
   },
-  {
-    slug: 'android',
-    title: 'Android',
-    summary: [
-      'I build native Android apps with modern tools.',
-      'I work on both the interface and the logic behind it.',
-    ],
-    image: { file: 'trivia-console.svg', alt: 'Pixel illustration of a trivia game console' },
+  android: {
+    image: {
+      file: 'trivia-console.svg',
+      alt: 'Pixel illustration of a trivia game console',
+    },
     sections: [
       {
         title: 'Quiz Odyssey',
@@ -252,14 +160,11 @@ export const topics: Topic[] = [
       },
     ],
   },
-  {
-    slug: 'quantum-computing',
-    title: 'Quantum computing',
-    summary: [
-      'I’m excited about the future of quantum computing.',
-      'I’m especially interested in what it means for cybersecurity.',
-    ],
-    image: { file: 'quantum-circuit.svg', alt: 'Pixel illustration of a quantum circuit' },
+  'quantum-computing': {
+    image: {
+      file: 'quantum-circuit.svg',
+      alt: 'Pixel illustration of a quantum circuit',
+    },
     sections: [
       {
         title: 'Quantum hardware experiments',
@@ -271,4 +176,4 @@ export const topics: Topic[] = [
       },
     ],
   },
-];
+} satisfies Record<WorkSlug, ProjectDetails>;

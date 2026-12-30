@@ -1558,6 +1558,9 @@ main:focus {
   padding-top: 12px;
   min-height: 610px;
 }
+.page-message p {
+  margin-block: 24px;
+}
 @media (min-width: 761px) and (max-width: 1250px) {
   .desktop-navigation {
     width: calc(100% - 96px);

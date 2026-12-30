@@ -1,14 +1,16 @@
 import { FloatingLetter } from '../components/PixelArt';
-import { contacts } from '../data/portfolio';
+import { contacts } from '../data/contacts';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function Contacts() {
-  const orderedContacts = [contacts[0], contacts[2], contacts[1]];
+  usePageTitle('Contacts');
+
   return (
     <section className="contact-page" aria-labelledby="contact-title">
       <div className="contact-copy">
         <h1 id="contact-title">Contacts</h1>
         <div className="contact-links">
-          {orderedContacts.map((contact) => (
+          {contacts.map((contact) => (
             <a
               className={`contact-link ${contact.label.toLowerCase()}`}
               key={contact.label}

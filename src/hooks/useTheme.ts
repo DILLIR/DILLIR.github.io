@@ -12,12 +12,13 @@ import type { Theme } from '../lib/theme';
 import { revealTheme } from '../lib/themeTransition';
 
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(
+  const [theme, setTheme] = useState<Theme>(() =>
     document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
   );
-  const preference = useRef(readThemePreference());
+  const preference = useRef<Theme | null>(null);
 
   useEffect(() => {
+    preference.current = readThemePreference();
     const systemTheme = matchMedia(SYSTEM_THEME_QUERY);
 
     function syncTheme() {

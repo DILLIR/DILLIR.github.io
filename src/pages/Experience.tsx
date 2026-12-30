@@ -1,8 +1,11 @@
-import { motion } from 'motion/react';
-import { experience } from '../data/portfolio';
+import { m } from 'motion/react';
+import { experience } from '../data/experience';
 import { PortableComputer } from '../components/PixelArt';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function Experience() {
+  usePageTitle('Experience');
+
   return (
     <section className="experience-page" aria-labelledby="experience-title">
       <div className="page-heading">
@@ -11,7 +14,7 @@ export default function Experience() {
       </div>
       <div className="experience-list">
         {experience.map((job, i) => (
-          <motion.article
+          <m.article
             className="experience-row"
             key={job.company}
             initial={{ opacity: 0, y: 10 }}
@@ -30,10 +33,10 @@ export default function Experience() {
             <p className="job-role">{job.role}</p>
             <p className="job-date">{job.shortDate ?? job.date}</p>
             <p className="job-description">{job.description}</p>
-          </motion.article>
+          </m.article>
         ))}
       </div>
-      <motion.section
+      <m.section
         className="education"
         aria-labelledby="education-title"
         initial={{ opacity: 0, y: 10 }}
@@ -46,7 +49,7 @@ export default function Experience() {
           <p className="education-school">Technical University of Košice</p>
           <p className="education-date">2022–2025</p>
         </div>
-      </motion.section>
+      </m.section>
     </section>
   );
 }

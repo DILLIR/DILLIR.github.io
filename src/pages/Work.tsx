@@ -1,8 +1,11 @@
-import { Link } from 'react-router-dom';
-import { motion } from 'motion/react';
-import { topics } from '../data/portfolio';
+import { m } from 'motion/react';
+import PageLink from '../components/PageLink';
+import { workTopics } from '../data/work';
+import { usePageTitle } from '../hooks/usePageTitle';
 
 export default function Work() {
+  usePageTitle('Work');
+
   return (
     <section className="work-page" aria-labelledby="work-title">
       <div className="page-heading">
@@ -16,14 +19,14 @@ export default function Work() {
         />
       </div>
       <div className="work-list">
-        {topics.map((topic, i) => (
-          <motion.div
+        {workTopics.map((topic, i) => (
+          <m.div
             key={topic.slug}
             initial={{ opacity: 0, y: 7 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: i * 0.035, ease: 'easeOut' }}
           >
-            <Link className="work-row" to={`/work/${topic.slug}`}>
+            <PageLink className="work-row" to={`/work/${topic.slug}`}>
               <h2>{topic.title}</h2>
               <p>
                 {topic.summary[0]}
@@ -36,8 +39,8 @@ export default function Work() {
                 height="16"
                 alt=""
               />
-            </Link>
-          </motion.div>
+            </PageLink>
+          </m.div>
         ))}
       </div>
     </section>

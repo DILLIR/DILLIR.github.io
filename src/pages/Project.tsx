@@ -1,17 +1,27 @@
-import { Link } from 'react-router-dom';
-import { topics } from '../data/portfolio';
-import type { Topic } from '../data/portfolio';
+import { useParams } from 'react-router-dom';
+import PageLink from '../components/PageLink';
+import { projectDetails } from '../data/projects';
+import { workTopics } from '../data/work';
+import type { ProjectDetails } from '../data/projects';
+import { usePageTitle } from '../hooks/usePageTitle';
+import NotFound from './NotFound';
 
-export default function Project({ topic }: { topic: Topic }) {
-  const next = topics[(topics.indexOf(topic) + 1) % topics.length];
-  const image = topic.image;
+export default function Project() {
+  const { slug } = useParams<'slug'>();
+  const topic = workTopics.find((item) => item.slug === slug);
+  usePageTitle(topic?.title ?? 'Page not found');
+
+  if (!topic) return <NotFound />;
+
+  const next = workTopics[(workTopics.indexOf(topic) + 1) % workTopics.length];
+  const { image, bullets, intro, sections }: ProjectDetails = projectDetails[topic.slug];
   return (
     <article
       className={`project-page ${image ? 'project-feature' : 'project-collection'} topic-${topic.slug}`}
       aria-labelledby="project-title"
     >
       <nav className="project-navigation" aria-label="Work topics">
-        <Link to="/work">
+        <PageLink to="/work">
           <img
             className="theme-sensitive"
             src="/assets/chevron-left.svg"
@@ -20,8 +30,8 @@ export default function Project({ topic }: { topic: Topic }) {
             alt=""
           />
           All work
-        </Link>
-        <Link to={`/work/${next.slug}`}>
+        </PageLink>
+        <PageLink to={`/work/${next.slug}`}>
           {next.title}
           <img
             className="theme-sensitive"
@@ -30,12 +40,12 @@ export default function Project({ topic }: { topic: Topic }) {
             height="16"
             alt=""
           />
-        </Link>
+        </PageLink>
       </nav>
       <h1 id="project-title">{topic.title}</h1>
-      {topic.bullets && (
+      {bullets && (
         <ul className="project-bullets">
-          {topic.bullets.map((bullet) => (
+          {bullets.map((bullet) => (
             <li key={bullet}>
               <img
                 className="theme-sensitive"
@@ -49,9 +59,9 @@ export default function Project({ topic }: { topic: Topic }) {
           ))}
         </ul>
       )}
-      {topic.intro && <p className="project-intro">{topic.intro}</p>}
+      {intro && <p className="project-intro">{intro}</p>}
       <div className="project-sections">
-        {topic.sections.map((section) => (
+        {sections.map((section) => (
           <section key={section.title} className="project-section">
             <div className="project-section-heading">
               <h2>{section.title}</h2>

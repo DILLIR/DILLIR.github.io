@@ -1,5 +1,4 @@
-import { useParams } from 'react-router-dom';
-import PageLink from '../components/PageLink';
+import { Link, useParams } from 'react-router-dom';
 import { projectDetails } from '../data/projects';
 import { workTopics } from '../data/work';
 import type { ProjectDetails } from '../data/projects';
@@ -21,7 +20,7 @@ export default function Project() {
       aria-labelledby="project-title"
     >
       <nav className="project-navigation" aria-label="Work topics">
-        <PageLink to="/work">
+        <Link to="/work">
           <img
             className="theme-sensitive"
             src="/assets/chevron-left.svg"
@@ -30,8 +29,8 @@ export default function Project() {
             alt=""
           />
           All work
-        </PageLink>
-        <PageLink to={`/work/${next.slug}`}>
+        </Link>
+        <Link to={`/work/${next.slug}`}>
           {next.title}
           <img
             className="theme-sensitive"
@@ -40,7 +39,7 @@ export default function Project() {
             height="16"
             alt=""
           />
-        </PageLink>
+        </Link>
       </nav>
       <h1 id="project-title">{topic.title}</h1>
       {bullets && (

@@ -1,7 +1,6 @@
 import { m } from 'motion/react';
 import { NavLink } from 'react-router-dom';
 import { navigation } from '../data/navigation';
-import { preloadPage } from '../lib/pages';
 
 type NavigationLinksProps = {
   variant: 'desktop' | 'mobile';
@@ -15,8 +14,6 @@ export default function NavigationLinks({ variant, onNavigate }: NavigationLinks
       to={item.path}
       end={item.path === '/'}
       onClick={onNavigate}
-      onPointerEnter={() => preloadPage(item.path)}
-      onFocus={() => preloadPage(item.path)}
       className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
     >
       {({ isActive }) => (

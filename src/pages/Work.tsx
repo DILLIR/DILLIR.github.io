@@ -1,5 +1,5 @@
 import { m } from 'motion/react';
-import PageLink from '../components/PageLink';
+import { Link } from 'react-router-dom';
 import { workTopics } from '../data/work';
 import { usePageTitle } from '../hooks/usePageTitle';
 
@@ -26,7 +26,7 @@ export default function Work() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, delay: i * 0.035, ease: 'easeOut' }}
           >
-            <PageLink className="work-row" to={`/work/${topic.slug}`}>
+            <Link className="work-row" to={`/work/${topic.slug}`}>
               <h2>{topic.title}</h2>
               <p>
                 {topic.summary[0]}
@@ -39,7 +39,7 @@ export default function Work() {
                 height="16"
                 alt=""
               />
-            </PageLink>
+            </Link>
           </m.div>
         ))}
       </div>

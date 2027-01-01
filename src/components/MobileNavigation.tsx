@@ -3,7 +3,7 @@ import type { MouseEventHandler } from 'react';
 import { AnimatePresence, m } from 'motion/react';
 import type { Theme } from '../lib/theme';
 import NavigationLinks from './NavigationLinks';
-import PageLink from './PageLink';
+import { Link } from 'react-router-dom';
 import ThemeButton from './ThemeButton';
 
 type MobileNavigationProps = {
@@ -64,9 +64,9 @@ export default function MobileNavigation({ theme, onTheme }: MobileNavigationPro
   return (
     <>
       <header className="mobile-header">
-        <PageLink to="/" className="mobile-name" aria-label="Yurii Soma, home">
+        <Link to="/" className="mobile-name" aria-label="Yurii Soma, home">
           Yurii Soma
-        </PageLink>
+        </Link>
         <div className="mobile-controls">
           <ThemeButton theme={theme} onToggle={onTheme} />
           <button

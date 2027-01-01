@@ -1,13 +1,14 @@
-import { Suspense, useLayoutEffect } from 'react';
+import { useLayoutEffect } from 'react';
 import { Route, Routes, useLocation, useMatch } from 'react-router-dom';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import Navigation from './components/Navigation';
 import PageErrorBoundary from './components/PageErrorBoundary';
-import { Contacts, Experience, Project, Work } from './lib/pages';
 import About from './pages/About';
+import Contacts from './pages/Contacts';
+import Experience from './pages/Experience';
 import NotFound from './pages/NotFound';
-
-const loadingPage = <p role="status">Loading…</p>;
+import Project from './pages/Project';
+import Work from './pages/Work';
 
 export default function App() {
   const location = useLocation();
@@ -36,16 +37,14 @@ export default function App() {
             transition={{ duration: reducedMotion ? 0 : 0.16, ease: 'easeOut' }}
           >
             <PageErrorBoundary>
-              <Suspense fallback={loadingPage}>
-                <Routes location={location}>
-                  <Route path="/" element={<About />} />
-                  <Route path="/work" element={<Work />} />
-                  <Route path="/work/:slug" element={<Project />} />
-                  <Route path="/experience" element={<Experience />} />
-                  <Route path="/contacts" element={<Contacts />} />
-                  <Route path="*" element={<NotFound />} />
-                </Routes>
-              </Suspense>
+              <Routes location={location}>
+                <Route path="/" element={<About />} />
+                <Route path="/work" element={<Work />} />
+                <Route path="/work/:slug" element={<Project />} />
+                <Route path="/experience" element={<Experience />} />
+                <Route path="/contacts" element={<Contacts />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
             </PageErrorBoundary>
           </m.div>
         </AnimatePresence>
